@@ -93,14 +93,149 @@ Csatlakoztatás az alábbi kötési rajz alapján:
 ## Kódok
 
 ### Define és include
-A define-okat a program elején helyeztem el. Ide a programba belekerült, hogy melyik eszköz melyik pin-en keresztül kapcsolódik, így a program írása közben már nem kellett az arduinot néznem, mi hova lett bekötve, ezek segítségével meghívhattam a szükséges részeket.
+A define-okat a program elején helyeztem el. Ide a programba belekerült, hogy melyik eszköz melyik pin-en keresztül kapcsolódik, így a program írása közben már nem kellett az arduinot néznem, mi hova lett bekötve, ezek segítségével meghívhattam a szükséges részeket:
+
+```
+#define w1 A1
+#define w2 A2
+#define hang A3
+#define alkony A5
+#define mozgas 8
+#define ajto 9
+#define lampa 11
+#define hom 7
+#define servo 13
+#define riaszto 12
+```
 
 Az include-ok tartalmazzák azokat a programrészeket, melyeket kívülről importáltam. Tipikusan ilyen a szenzorokhoz, motorokhoz és adatbázishoz szükséges parancskészlet.
 
-### Setup és loop
-A kódokat 2 részre osztottam: egy setup és egy loop részre. A setup előkészíti a program futását, felkapcsolja az eszközöket, csatlakoztatja az adatbázist. A loop ismétlődik folyamatosan a program futása közben. A bonyolultabb programrészeket külön függvénybe gyűjtöttem. 
+```
+#include <Ethernet.h>
+#include <MySQL_Connection.h>
+#include <Servo.h>
+#include <MySQL_Cursor.h>
+#include <DHT.h>
+#include <U8glib.h>
+#include <SPI.h>
+```
 
-A változóknak igyekeztem beszédes nevet adni, így mindenki számára világos, hogy 1-1 változót mire használtam.
+### Setup és loop
+A kódokat 2 részre osztottam: egy setup és egy loop részre:
+1. A setup előkészíti a program futását, felkapcsolja az eszközöket, csatlakoztatja az adatbázist:
+
+```
+    myservo.attach(servo);
+    pinMode(ajto, INPUT_PULLUP);
+    Serial.begin(9600);
+    while (!Serial);
+    pinMode(w1, OUTPUT);
+    pinMode(w2, OUTPUT);  
+    digitalWrite(w1, HIGH); 
+    digitalWrite(w2, HIGH); 
+    pinMode(lampa, OUTPUT);
+    digitalWrite(lampa, LOW);
+    myservo.write(100);
+    dht.begin();
+    Ethernet.begin(mac, ip);
+```
+ 
+2. A loop ismétlődik folyamatosan a program futása közben. A bonyolultabb programrészeket külön függvénybe gyűjtöttem. 
+
+```
+  pre=state;
+  state = digitalRead(ajto);
+  
+  if (state == HIGH && pre == LOW){
+      Serial.print("Nyit");
+      adatbazis(nyit);    
+  }
+  if(state == LOW && pre == HIGH){
+     Serial.print("Csuk");
+     adatbazis(csuk);
+  }
+  delay(10);  
+  eso1 = analogRead(w1);
+  eso2 = analogRead(w2);
+  Serial.print("szenzorok: ");
+  Serial.print(eso1);
+  Serial.print(" ");
+  Serial.println(eso2);
+  if(eso1 > 300 and eso2 > 300){
+    myservo.write(0);
+  }
+    
+  u8g.firstPage();  
+  do{
+     kijelzo();
+  }while(u8g.nextPage());
+   
+  Serial.print("alkony: ");
+  Serial.println(analogRead(alkony));
+  Serial.print("mozgas: ");
+  Serial.println(digitalRead(mozgas));
+  if(digitalRead(mozgas)==1 and analogRead(alkony)>800){
+    digitalWrite(lampa, HIGH);
+  }else{
+    digitalWrite(lampa, LOW);
+  }
+  delay(1000);
+```
+A kódban fellelhető `Serial.print();` parancsok csak az ellenőrzés végett vannak a programban, a folyamatos tesztelés miatt volt rá szükség. Egyéb funkciójuk nincs.
+
+Ezen felül a fenti kódban látható 2 saját függvény, a `kijelzo()` és az `adazbazis()`, melyek a következő célokat szolgálják:
+
+1. A `kijelzo()` az oled kijelzőre rajzolja ki a hőmérséklet és páratartalom értékét:
+
+```
+void kijelzo(void) 
+{
+   u8g.setFont(u8g_font_fub17r);
+   u8g.drawStr(0, 20, "Hom: ");
+   u8g.drawStr(0, 60, "Para: ");
+   u8g.setPrintPos(72, 20);
+   u8g.print(dht.readTemperature(), 0);
+   u8g.println("°C");
+   u8g.setPrintPos(72, 60);
+   u8g.print(dht.readHumidity(), 0);
+   u8g.println("%");
+}
+```
+
+2. Az `adazbazis()` a PHP fájlt hívja meg a megfelelő paraméter értékével, attól függően, hogy kinyílt, vagy bezáródott az ajtó:
+
+```
+void adatbazis(String val)
+{
+  if(client.connect(HOST_NAME, HTTP_PORT)) {
+    Serial.println("Connected to server");
+    client.println(HTTP_METHOD + " " + PATH_NAME + val + " HTTP/1.1");
+    client.println("Host: " + String(HOST_NAME));
+    client.println("Connection: close");
+    client.println(); 
+    while(client.connected()) {
+      if(client.available()){
+        char c = client.read();
+        Serial.print(c);
+      }
+    }
+    client.stop();
+    Serial.println();
+    Serial.println("disconnected");
+  } else {// if not connected:
+    Serial.println("connection failed");
+  }
+}
+```
+
+A változóknak igyekeztem beszédes nevet adni, így mindenki számára világos, hogy 1-1 változót mire használtam:
+
+```
+int eso1=0;
+int eso2=0;
+int state=0;
+int pre = 0;
+```
 
 ## A kész projekt
 
