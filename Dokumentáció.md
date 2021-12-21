@@ -43,7 +43,7 @@ Funkciók:
 
 Bekötés az alábbi ábra alapján:
 
-![ajtonyitas](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/tree/main/img/arduino-door-sensor-wiring-diagram.jpg)
+![ajtonyitas](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/blob/main/img/arduino-door-sensor-wiring-diagram.jpg)
 
 ### Mozgásérzékelő
 
@@ -60,7 +60,7 @@ Funkciók:
 
 Bekötés az alábbi ábra alapján:
 
-![mozgaserzekelo](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/tree/main/img/motion.jfif)
+![mozgaserzekelo](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/blob/main/img/motion.jfif)
 
 ### Fényérzékelő / alkonyérzékelő
 
@@ -74,7 +74,7 @@ Jellemzők:
 
 Kábelezés:
 
-![feny](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/tree/main/img/feny.PNG)
+![feny](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/blob/main/img/feny.PNG)
 
 ### Esőszenzor
 
