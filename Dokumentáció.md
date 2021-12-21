@@ -239,4 +239,20 @@ int pre = 0;
 
 ## A kész projekt
 
+### A design
 
+![haziko](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/blob/main/img/haziko.jpg)
+![haziko2](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/blob/main/img/haziko2.jpg)
+
+### A szoba a szükséges eszközökkel
+
+![szoba](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/blob/main/img/minden.jpg)
+
+### A bejárati ajtó az érzékelővel
+
+![ajto](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/blob/main/img/ajto.jpg)
+
+### Kábelezés (a padláson)
+
+![padlas](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/blob/main/img/padlas.jpg)
+![hatulrol](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/blob/main/img/hatulrol.jpg)
