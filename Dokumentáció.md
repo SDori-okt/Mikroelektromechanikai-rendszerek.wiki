@@ -14,7 +14,7 @@ Funkciók:
 
 Csatlakoztatás az alábbi ábra alapján:
 
-![DHT22](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/tree/main/img/dht22-wiring.png)
+![DHT22](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/blob/main/img/dht22-wiring.png)
 
 ### Oled kijelző
 
@@ -29,7 +29,7 @@ Funkciók:
 
 Csatlakoztatás az alábbi ábra alapján:
 
-![oled](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/tree/main/img/oled.jpg)
+![oled](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/blob/main/img/oled.jpg)
 
 ### Ajtónyitás érzékelő
 
@@ -88,7 +88,7 @@ Paraméterek:
 
 Csatlakoztatás az alábbi kötési rajz alapján:
 
-![eso](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/tree/main/img/Water-sensor.jpg)
+![eso](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/blob/main/img/Water-sensor.jpg)
 
 ## Kódok
 
