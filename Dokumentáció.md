@@ -256,3 +256,16 @@ int pre = 0;
 
 ![padlas](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/blob/main/img/padlas.jpg)
 ![hatulrol](https://github.com/SDori-okt/Mikroelektromechanikai-rendszerek/blob/main/img/hatulrol.jpg)
+
+## Használati útmutató
+
+Figyelem! Az okosotthon beüzemelését szakembernek kell elvégeznie. 
+
+Az okosotthon első funkciója a hőmérséklet és páratartalom mérése (és ez által a fűtés szabályozása). A mérő eszközt ne takarja le, különben a készülék nem valós adatokat mér. A mért eredményeket az OLED kijelzőn olvashatja le, felül a hőmérsékletet, majd alatta a páratartalmat.
+
+A kültéri szenzorokat ne takarja le, ne szereljen föléjük semmit, ami megakadályozza a csapadék ráesését! Amikor a nevesség érzékelők esőt érzékelnek automatikusan becsukják az ablakokat, így erre Önnek nem kell figyelnie, így biztonságosan szellőztethet, időjárástól függetlenül.
+
+A következő funkció az ajtónyitások érzékelése. Minden egyes lakásba való belépéskor és kilépéskor naplózza a rendszer az ajtó kinyitásának és becsukásának pontos időpontját. Így amennyiben illetéktelen behatolást észlel, azonnal lekérdezhető ennek pontos időpontja. De nem csak ez a rendszer előnye! Mától másodperc pontossággal tudhatja, családtagjai mikor értek haza vagy mentek el otthonról! (A rendszert ajánlatos biztonsági kamerával kiegészíteni. )
+
+A mozgás- és fényérzékelővel felszerelt helyiségekben automatikusan felkapcsol a villany, amikor belépnek a helyiségbe. Energiatakarékossági szempontból ezt csak szürkület után teszi meg, amiről az alkonyérzékelő gondoskodik.
+
